@@ -1,0 +1,65 @@
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #222;
+    color: white;
+}
+
+canvas {
+    background-color: #000;
+    border: 2px solid #444;
+    box-shadow: 0 0 20px rgba(0,0, 0, 0.5);
+}
+/* Fondo oscuro */
+#gameover-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Caja 3D */
+#gameover-box {
+  background: linear-gradient(145deg, #181818, #202020);
+  padding: 30px;
+  width: 350px;
+  border-radius: 20px;
+  color: #fff;
+  font-family: 'Orbitron', sans-serif;
+  text-align: center;
+  box-shadow: 
+      0 20px 40px rgba(0,0,0,0.8),
+      inset 0 0 25px rgba(255,0,0,0.4);
+  transform: perspective(600px) rotateX(25deg) scale(0.5);
+  opacity: 0;
+  transition: 0.5s ease;
+}
+
+#gameover-overlay.show #gameover-box {
+  transform: perspective(600px) rotateX(0deg) scale(1);
+  opacity: 1;
+}
+
+/* Botón */
+#btn-reiniciar {
+  margin-top: 20px;
+  padding: 12px 20px;
+  background: #ff1111;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+#btn-reiniciar:hover {
+  background: #ff4444;
+  transform: scale(1.1);
+}
